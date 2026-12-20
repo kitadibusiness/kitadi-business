@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#101010">
 <title>KITADI BUSINESS | Compramos todo tipo de ouro em Luanda</title>
-<meta name="description" content="A KITADI BUSINESS compra todo tipo de ouro: barras, anéis, correntes, moedas e brincos. Inicie o seu pedido de avaliação em Luanda, de forma discreta e segura.">
+<meta name="description" content="A KITADI BUSINESS compra todo tipo de ouro: barras, anéis, correntes, moedas e brincos. Escolha o que tem e fale connosco no WhatsApp em Luanda, de forma discreta e segura.">
 <meta name="robots" content="index, follow">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_AO">
@@ -37,10 +37,10 @@
       <p class="eyebrow">Discrição · Confiança · Segurança</p>
       <h1>O ouro é ouro mesmo quando está <span class="destaque">coberto de poeira.</span></h1>
       <p class="hero-copy">Compramos todo tipo de ouro. Diga-nos o que tem e fale connosco no WhatsApp — simples, discreto e seguro.</p>
-      <button class="btn btn-primary" id="start-button" type="button">
+      <a class="btn btn-primary" href="#vender">
         Quero vender o meu ouro
         <span class="btn-arrow" aria-hidden="true">→</span>
-      </button>
+      </a>
       <p class="microcopy">Barras · Anéis · Correntes · Moedas · Brincos</p>
     </div>
 
@@ -60,52 +60,57 @@
     <p>Segurança</p>
   </section>
 
-  <section class="categorias wrap" aria-labelledby="cat-title">
-    <h2 id="cat-title">Que artigo pretende vender?</h2>
-    <p class="categorias-intro">Se o seu artigo não estiver nesta lista, escolha “Outro” no questionário — compramos todo tipo de ouro.</p>
+  <!-- PASSO ÚNICO: escolher o tipo de artigo → WhatsApp -->
+  <section class="escolha wrap" id="vender" aria-labelledby="cat-title">
+    <h2 id="cat-title">O que pretende vender?</h2>
+    <p class="categorias-intro">Toque no artigo que tem. Vai abrir o WhatsApp com a mensagem pronta — a nossa equipa responde de imediato.</p>
 
-    <ul class="cat-list">
-      <li><span class="cat-ico" aria-hidden="true">▬</span>Barras</li>
-      <li><span class="cat-ico" aria-hidden="true">◎</span>Anéis</li>
-      <li><span class="cat-ico" aria-hidden="true">∿</span>Correntes</li>
-      <li><span class="cat-ico" aria-hidden="true">◉</span>Moedas</li>
-      <li><span class="cat-ico" aria-hidden="true">♢</span>Brincos</li>
+    <ul class="cat-grid">
+      <li>
+        <a class="cat-card" href="https://wa.me/244923690461?text=Ol%C3%A1%2C%20KITADI%20BUSINESS.%20Pretendo%20vender%3A%20Barras."
+           target="_blank" rel="noopener noreferrer">
+          <img src="assets/cat-barras.jpg" width="300" height="300" alt="Barras de ouro" loading="lazy" decoding="async">
+          <span class="cat-nome">Barras</span>
+        </a>
+      </li>
+      <li>
+        <a class="cat-card" href="https://wa.me/244923690461?text=Ol%C3%A1%2C%20KITADI%20BUSINESS.%20Pretendo%20vender%3A%20An%C3%A9is."
+           target="_blank" rel="noopener noreferrer">
+          <img src="assets/cat-aneis.jpg" width="300" height="300" alt="Anéis de ouro" loading="lazy" decoding="async">
+          <span class="cat-nome">Anéis</span>
+        </a>
+      </li>
+      <li>
+        <a class="cat-card" href="https://wa.me/244923690461?text=Ol%C3%A1%2C%20KITADI%20BUSINESS.%20Pretendo%20vender%3A%20Correntes."
+           target="_blank" rel="noopener noreferrer">
+          <img src="assets/cat-correntes.jpg" width="300" height="300" alt="Correntes de ouro" loading="lazy" decoding="async">
+          <span class="cat-nome">Correntes</span>
+        </a>
+      </li>
+      <li>
+        <a class="cat-card" href="https://wa.me/244923690461?text=Ol%C3%A1%2C%20KITADI%20BUSINESS.%20Pretendo%20vender%3A%20Moedas."
+           target="_blank" rel="noopener noreferrer">
+          <img src="assets/cat-moedas.jpg" width="300" height="300" alt="Moedas de ouro" loading="lazy" decoding="async">
+          <span class="cat-nome">Moedas</span>
+        </a>
+      </li>
+      <li>
+        <a class="cat-card" href="https://wa.me/244923690461?text=Ol%C3%A1%2C%20KITADI%20BUSINESS.%20Pretendo%20vender%3A%20Brincos."
+           target="_blank" rel="noopener noreferrer">
+          <img src="assets/cat-brincos.jpg" width="300" height="300" alt="Brincos de ouro" loading="lazy" decoding="async">
+          <span class="cat-nome">Brincos</span>
+        </a>
+      </li>
+      <li>
+        <a class="cat-card" href="https://wa.me/244923690461?text=Ol%C3%A1%2C%20KITADI%20BUSINESS.%20Pretendo%20vender%3A%20Outro."
+           target="_blank" rel="noopener noreferrer">
+          <img src="assets/cat-outro.jpg" width="300" height="300" alt="Outros artigos de ouro" loading="lazy" decoding="async">
+          <span class="cat-nome">Outro</span>
+        </a>
+      </li>
     </ul>
 
-    <button class="btn btn-ghost" id="start-button-secondary" type="button">Iniciar solicitação</button>
-  </section>
-
-  <!-- QUESTIONÁRIO -->
-  <section class="wizard wrap" id="wizard" hidden aria-labelledby="step-title">
-    <div class="wizard-top">
-      <div>
-        <p class="eyebrow">Solicitação de avaliação</p>
-        <h2 id="step-title">Vamos começar.</h2>
-      </div>
-      <button class="btn-close" id="close-wizard" type="button">Fechar</button>
-    </div>
-
-    <div class="progresso" role="group" aria-label="Progresso do questionário">
-      <div class="progresso-meta">
-        <span id="step-count">Passo 1 de 2</span>
-        <span id="progress-percent">50%</span>
-      </div>
-      <div class="progresso-trilho">
-        <div class="progresso-barra" id="progress-fill"></div>
-      </div>
-    </div>
-
-    <form id="lead-form" novalidate autocomplete="on">
-      <div id="step-content" class="step-content"></div>
-      <p class="form-error" id="form-error" role="alert" aria-live="assertive"></p>
-
-      <div class="wizard-actions">
-        <button class="btn btn-back" id="back-button" type="button">Voltar</button>
-        <button class="btn btn-primary btn-next" id="next-button" type="button">Continuar</button>
-      </div>
-
-      <p class="nota-legal">A informação fornecida é preliminar. A avaliação e qualquer proposta dependem da verificação do artigo e confirmação pela KITADI BUSINESS.</p>
-    </form>
+    <p class="nota-legal">A avaliação e qualquer proposta dependem da verificação do artigo e confirmação pela KITADI BUSINESS.</p>
   </section>
 
 </main>
