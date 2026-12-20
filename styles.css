@@ -149,36 +149,42 @@ a{color:inherit}
 .categorias-intro{
   margin:14px auto 0;max-width:52ch;color:var(--cinza-claro);font-size:.93rem;
 }
-.cat-grid{
+.cat-list{
   list-style:none;margin:clamp(28px,4vw,40px) 0 0;padding:0;
-  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;
 }
 .cat-card{
-  display:flex;flex-direction:column;height:100%;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+  min-height:150px;padding:22px 14px 16px;
   text-decoration:none;color:var(--marfim);
-  border:1px solid var(--linha);border-radius:4px;overflow:hidden;
+  border:1px solid var(--linha);border-radius:4px;
   background:linear-gradient(150deg,#1b1712,#121110);
-  transition:border-color .2s,transform .15s,box-shadow .2s;
-}
-.cat-card img{
-  width:100%;aspect-ratio:1/1;object-fit:cover;
-  transition:transform .3s ease,filter .3s;
-  filter:saturate(1.05) contrast(1.03);
+  transition:border-color .2s,background-color .2s,transform .15s;
 }
 .cat-card:hover,.cat-card:focus-visible{
   border-color:var(--linha-forte);
+  background:linear-gradient(150deg,#211b13,#141210);
   transform:translateY(-2px);
-  box-shadow:0 10px 26px -14px rgba(0,0,0,.9);
 }
-.cat-card:hover img,.cat-card:focus-visible img{transform:scale(1.04)}
 .cat-card:focus-visible{outline:2px solid var(--azul);outline-offset:3px}
-.cat-nome{
-  display:flex;align-items:center;justify-content:center;gap:10px;
-  min-height:58px;padding:12px 10px;
-  font-size:.84rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600;
-  border-top:1px solid var(--linha);
+.cat-ico{color:var(--ouro);font-size:1.9rem;line-height:1}
+.cat-nome{font-size:.88rem;letter-spacing:.1em;text-transform:uppercase;font-weight:600}
+.cat-whats{
+  display:inline-flex;align-items:center;gap:6px;
+  margin-top:6px;padding:5px 10px;border-radius:20px;
+  background:rgba(37,211,102,.13);
+  border:1px solid rgba(37,211,102,.42);
+  color:#5fdd8e;font-size:.64rem;letter-spacing:.13em;text-transform:uppercase;font-weight:600;
 }
-.cat-nome::after{content:"→";color:var(--ouro);font-size:.95rem;letter-spacing:0}
+.cat-whats svg{width:13px;height:13px;fill:currentColor;flex:none}
+
+.btn-whats{
+  margin-top:clamp(28px,4vw,36px);
+  background:#25D366;color:#06210f;border-color:#25D366;
+  min-height:58px;padding:0 30px;
+}
+.btn-whats svg{width:19px;height:19px;fill:currentColor;flex:none}
+.btn-whats:hover{background:#3ee27c;border-color:#3ee27c;color:#06210f}
 
 /* ---------- Rodapé ---------- */
 .site-footer{
@@ -241,9 +247,12 @@ a{color:inherit}
   .principios p{font-size:.86rem}
 
   .escolha{padding-block:48px}
-  .cat-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-  .cat-card img{aspect-ratio:1/1}
-  .cat-nome{min-height:52px;font-size:.74rem;letter-spacing:.08em}
+  .cat-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .cat-card{min-height:132px;padding:18px 8px 14px;gap:7px}
+  .cat-ico{font-size:1.6rem}
+  .cat-nome{font-size:.78rem;letter-spacing:.06em}
+  .cat-whats{font-size:.58rem;padding:4px 8px;gap:5px}
+  .btn-whats{width:100%;font-size:.72rem;padding:0 14px}
 
   .footer-contacto{gap:8px 18px}
 }
