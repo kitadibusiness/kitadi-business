@@ -64,20 +64,15 @@ Nada destes dados foi inventado.
 
 ## Funcionamento do questionário
 
-7 passos, uma pergunta por ecrã, com barra de progresso e botão Voltar:
+**2 passos**, uma tela por etapa, com barra de progresso e botão Voltar:
 
-1. Tipo de artigo — Barras, Anéis, Correntes, Moedas, Brincos, Outro
-2. Estado — Novo, Usado, Danificado
-3. Peso aproximado em gramas (opcional, com opção «Não sei o peso»)
-4. Nome
-5. Telefone (validação ligeira: 7 a 15 dígitos; não bloqueia formatos locais válidos)
-6. Tipo de cliente — Particular, Empresa
-7. Aceitação de termos e consentimento de contacto (obrigatório)
+1. **Tipo de artigo** — Barras, Anéis, Correntes, Moedas, Brincos, Outro
+2. **Contacto** — Nome, Telefone (validação ligeira: 7 a 15 dígitos) e
+   aceitação de termos e consentimento de contacto (obrigatório), numa só tela
 
-Depois: **resumo editável**. Cada linha do resumo é um botão — tocar em «Nome» salta
-directamente para esse passo, e «Voltar ao resumo» regressa com o valor actualizado.
-Não é preciso voltar passo a passo. O link `wa.me` só é aberto por clique explícito no
-botão final.
+Depois do passo 2, o botão «Continuar no WhatsApp» abre o link `wa.me` com a
+mensagem já preenchida. O link só é aberto por clique explícito. Sem ecrã de
+resumo — o objectivo é o cliente chegar ao WhatsApp com o mínimo de atrito.
 
 ### O que o site deliberadamente NÃO faz
 
@@ -94,8 +89,6 @@ botão final.
 - `lang="pt-AO"`, meta viewport com `viewport-fit=cover`.
 - Skip link, foco visível (`:focus-visible` com contorno azul de apoio), `aria-live` nos erros.
 - Foco movido para o primeiro controlo em cada mudança de passo.
-- Resumo com linhas focáveis: o foco cai na primeira linha editável ao abrir o resumo,
-  e cada botão «Editar» tem `aria-label` com o rótulo e o valor actual.
 - `Enter` dentro do formulário avança em vez de submeter a página.
 - Sem scroll horizontal verificado a 320, 390, 768, 1000 e 1440 px.
 - `prefers-reduced-motion` respeitado.
@@ -105,23 +98,18 @@ botão final.
 
 ## Testes executados
 
-Suites automatizadas em headless Chrome (ficheiros em `/tmp`, não fazem parte da entrega):
+Suite automatizada em headless Chrome após a simplificação para 2 passos
+(ficheiro em `/tmp`, não faz parte da entrega) — **18 asserções, todas a passar**:
 
-- **42 asserções** de fluxo: validação por passo, telefone inválido, termos obrigatórios,
-  ida e volta entre passos sem perder respostas, peso «não sei», reabertura limpa do
-  questionário, escape de HTML em nomes.
-- **13 asserções** de integração WhatsApp com número configurado: link `wa.me` correcto,
-  abertura só após clique, mensagem com todos os campos, sem quilates nem preços.
-- **15 asserções** de teclado e foco.
-- **36 asserções** do resumo editável: saltar de cada linha para o passo correspondente,
-  regressar com «Voltar ao resumo», «Voltar» cancelar sem guardar, validação ainda activa
-  ao editar, mensagem WhatsApp reflectir os valores editados, reabertura limpa.
-- **10 asserções** de fluxo em viewport real via CDP (320, 390, 768, 1440 px): zero scroll
-  horizontal, alvos de toque ≥ 52 px, link `wa.me` correcto, sem quilates nem preços.
-- Capturas a 320 / 390 / 768 / 1000 / 1440 px e verificação cruzada em Firefox.
+- Contagem «Passo 1 de 2» / «Passo 2 de 2» e progresso correcto.
+- Validação de cada passo: opção obrigatória, nome, telefone, termos.
+- Link `wa.me` correcto, aberto só por clique, mensagem com artigo/nome/telefone,
+  sem quilates nem preços.
+- «Voltar» preserva as respostas; botão Voltar escondido no passo 1.
+- Reabertura limpa do questionário.
 
-Três bugs do scaffold original foram corrigidos: resumo preso ao reabrir o questionário,
-peso corrompido ao voltar do resumo, e consentimento que ficava marcado depois de desmarcado.
+(Todo o fluxo antigo de 7 passos e resumo editável foi removido. Historial de
+testes dessa versão: suites de 42+13+15+36+10 asserções anteriores à simplificação.)
 
 ---
 
